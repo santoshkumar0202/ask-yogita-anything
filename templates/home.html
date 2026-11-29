@@ -1,0 +1,74 @@
+{% extends "base.html" %}
+
+{% block title %}Home — Ask Yogita Anything{% endblock %}
+
+{% block content %}
+
+<!-- HERO -->
+<div class="hero text-center mb-5">
+    <h1 class="display-5 fw-bold mb-3">
+        <i class="bi bi-chat-heart"></i> Ask Yogita Anything
+    </h1>
+    <p class="lead mb-4">
+        Share a public link. Receive anonymous messages.<br>
+        Approve what you like. Reject what you don't.
+    </p>
+    <a href="#" class="btn btn-light btn-lg me-2">
+        <i class="bi bi-person-plus"></i> Create your link
+    </a>
+    <a href="#" class="btn btn-outline-light btn-lg">
+        <i class="bi bi-box-arrow-in-right"></i> Log in
+    </a>
+</div>
+
+<!-- HOW IT WORKS -->
+<div class="row g-4 mb-5">
+    <div class="col-md-4">
+        <div class="card h-100 card-hover border-0 shadow-sm">
+            <div class="card-body text-center">
+                <i class="bi bi-person-circle display-4 text-primary"></i>
+                <h5 class="card-title mt-3">1. Sign up</h5>
+                <p class="card-text text-muted">
+                    Create an account and get your own public link like
+                    <code>/u/yourname</code>.
+                </p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card h-100 card-hover border-0 shadow-sm">
+            <div class="card-body text-center">
+                <i class="bi bi-share display-4 text-success"></i>
+                <h5 class="card-title mt-3">2. Share your link</h5>
+                <p class="card-text text-muted">
+                    Post it on Instagram, WhatsApp — wherever. People can send
+                    you anonymous messages without logging in.
+                </p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card h-100 card-hover border-0 shadow-sm">
+            <div class="card-body text-center">
+                <i class="bi bi-check2-square display-4 text-warning"></i>
+                <h5 class="card-title mt-3">3. Approve or reject</h5>
+                <p class="card-text text-muted">
+                    You review every message before it appears on your wall.
+                    You're always in control.
+                </p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- PRIVACY PROMISE -->
+<div class="alert alert-info border-0 shadow-sm" role="alert">
+    <h5 class="alert-heading"><i class="bi bi-shield-lock"></i> Our privacy promise</h5>
+    <p class="mb-0">
+        Senders are <strong>never</strong> stored with the message. Not even
+        in the database. Anonymity isn't a feature we promise — it's how the
+        data is designed.
+    </p>
+</div>
+
+{% endblock %}

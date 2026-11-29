@@ -1,0 +1,119 @@
+{% extends "base.html" %}
+
+{% block title %}Inbox — Ask Anvita Anything{% endblock %}
+
+{% block content %}
+
+<div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-2">
+    <div>
+        <h2 class="mb-1">Your inbox</h2>
+        <p class="text-muted mb-0 small">
+            Messages sent to <a href="{% url 'board:profile' profile.slug %}">/u/{{ profile.slug }}</a>
+        </p>
+    </div>
+    <a href="{% url 'board:profile' profile.slug %}" class="btn btn-outline-secondary btn-sm">
+        <i class="bi bi-eye"></i> View public wall
+    </a>
+</div>
+
+<!-- TABS -->
+<ul class="nav nav-tabs mb-3" role="tablist">
+    <li class="nav-item">
+        <button class="nav-link active" data-bs-toggle="tab" data-bs-target="#tab-pending" type="button">
+            Pending <span class="badge bg-warning text-dark ms-1">{{ counts.pending }}</span>
+        </button>
+    </li>
+    <li class="nav-item">
+        <button class="nav-link" data-bs-toggle="tab" data-bs-target="#tab-approved" type="button">
+            Approved <span class="badge bg-success ms-1">{{ counts.approved }}</span>
+        </button>
+    </li>
+    <li class="nav-item">
+        <button class="nav-link" data-bs-toggle="tab" data-bs-target="#tab-rejected" type="button">
+            Rejected <span class="badge bg-secondary ms-1">{{ counts.rejected }}</span>
+        </button>
+    </li>
+</ul>
+
+<div class="tab-content">
+
+    <!-- PENDING -->
+    <div class="tab-pane fade show active" id="tab-pending">
+        {% if pending %}
+            {% for msg in pending %}
+                <div class="card border-0 shadow-sm mb-3">
+                    <div class="card-body">
+                        <p class="card-text mb-3">{{ msg.body|linebreaksbr }}</p>
+                        <div class="d-flex justify-content-between align-items-center flex-wrap gap-2">
+                            <small class="text-muted">
+                                <i class="bi bi-clock"></i> {{ msg.created_at|date:"M d, Y · H:i" }}
+                            </small>
+                            <div class="d-flex gap-2">
+                                <form method="post" action="{% url 'board:reject' msg.id %}">
+                                    {% csrf_token %}
+                                    <button class="btn btn-sm btn-outline-danger">
+                                        <i class="bi bi-x-lg"></i> Reject
+                                    </button>
+                                </form>
+                                <form method="post" action="{% url 'board:approve' msg.id %}">
+                                    {% csrf_token %}
+                                    <button class="btn btn-sm btn-success">
+                                        <i class="bi bi-check-lg"></i> Approve
+                                    </button>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            {% endfor %}
+        {% else %}
+            <div class="alert alert-secondary text-center py-4">
+                <i class="bi bi-inbox display-6 d-block mb-2"></i>
+                <p class="mb-0">No pending messages. Share your link to get some!</p>
+            </div>
+        {% endif %}
+    </div>
+
+    <!-- APPROVED -->
+    <div class="tab-pane fade" id="tab-approved">
+        {% if approved %}
+            {% for msg in approved %}
+                <div class="card border-0 shadow-sm mb-3">
+                    <div class="card-body">
+                        <p class="card-text mb-3">{{ msg.body|linebreaksbr }}</p>
+                        <small class="text-muted">
+                            <i class="bi bi-clock"></i> Approved on {{ msg.created_at|date:"M d, Y · H:i" }}
+                        </small>
+                    </div>
+                </div>
+            {% endfor %}
+        {% else %}
+            <div class="alert alert-secondary text-center py-4">
+                <p class="mb-0">No approved messages yet.</p>
+            </div>
+        {% endif %}
+    </div>
+
+    <!-- REJECTED -->
+    <div class="tab-pane fade" id="tab-rejected">
+        {% if rejected %}
+            {% for msg in rejected %}
+                <div class="card border-0 shadow-sm mb-3 opacity-75">
+                    <div class="card-body">
+                        <p class="card-text mb-3">{{ msg.body|linebreaksbr }}</p>
+                        <small class="text-muted">
+                            <i class="bi bi-clock"></i> Rejected on {{ msg.created_at|date:"M d, Y · H:i" }}
+                        </small>
+                    </div>
+                </div>
+            {% endfor %}
+        {% else %}
+            <div class="alert alert-secondary text-center py-4">
+                <p class="mb-0">No rejected messages.</p>
+            </div>
+        {% endif %}
+    </div>
+
+</div>
+
+{% endblock %}

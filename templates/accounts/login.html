@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+
+{% block title %}Log in — Ask Yogita Anything{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-6 col-lg-5">
+        <div class="card border-0 shadow-sm">
+            <div class="card-body p-4">
+                <h2 class="card-title text-center mb-1">Welcome back</h2>
+                <p class="text-center text-muted small mb-4">
+                    Log in to see your inbox.
+                </p>
+
+                <form method="post" novalidate>
+                    {% csrf_token %}
+
+                    <div class="mb-3">
+                        <label for="id_username" class="form-label fw-semibold">Username</label>
+                        <input type="text" name="username" id="id_username"
+                               class="form-control" required autofocus>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="id_password" class="form-label fw-semibold">Password</label>
+                        <input type="password" name="password" id="id_password"
+                               class="form-control" required>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary w-100 mt-2">
+                        <i class="bi bi-box-arrow-in-right"></i> Log in
+                    </button>
+                </form>
+
+                <hr class="my-4">
+                <p class="text-center text-muted mb-0">
+                    No account yet?
+                    <a href="{% url 'accounts:signup' %}" class="fw-semibold">Sign up</a>
+                </p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
