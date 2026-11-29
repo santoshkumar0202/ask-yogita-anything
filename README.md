@@ -9,6 +9,11 @@
 ![License](https://img.shields.io/badge/license-MIT-lightgrey)
 
 ---
+> 🆕 **New to Django?** Don't use the quick start below — use the
+> **[step-by-step guide (RUN_LOCALLY.md)](RUN_LOCALLY.md)** instead.
+> It assumes nothing and covers every error you're likely to hit.
+
+---
 
 ## 🚀 Quick Start (4 commands)
 
